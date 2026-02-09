@@ -9,11 +9,12 @@ export const PureHeader = ({ siteTitle, backgroundColor, children }) => (
   <div
     style={{
       backgroundColor: backgroundColor,
-      marginBottom: `4rem`,
+      marginBottom: `2rem`,
       alignItems: `flex-end`,
       justifyContent: `space-between`,
       flexWrap: `wrap`,
       display: `flex`,
+      borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
     }}
   >
     
@@ -39,6 +40,8 @@ export const PureHeader = ({ siteTitle, backgroundColor, children }) => (
       margin: `0`,
       padding: `1rem`,
       display: 'flex',
+      flexWrap: 'wrap',
+      gap: '0.25rem',
       alignItems: 'flex-end',
     }}>
       {children}
