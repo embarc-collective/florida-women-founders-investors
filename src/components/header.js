@@ -9,11 +9,12 @@ export const PureHeader = ({ siteTitle, backgroundColor, children }) => (
   <div
     style={{
       backgroundColor: backgroundColor,
-      marginBottom: `4rem`,
+      marginBottom: `2rem`,
       alignItems: `flex-end`,
       justifyContent: `space-between`,
       flexWrap: `wrap`,
       display: `flex`,
+      borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
     }}
   >
     
@@ -39,6 +40,8 @@ export const PureHeader = ({ siteTitle, backgroundColor, children }) => (
       margin: `0`,
       padding: `1rem`,
       display: 'flex',
+      flexWrap: 'wrap',
+      gap: '0.25rem',
       alignItems: 'flex-end',
     }}>
       {children}
@@ -50,6 +53,7 @@ export const PureHeader = ({ siteTitle, backgroundColor, children }) => (
 export const Header = ({ siteTitle, backgroundColor }) => (
   <Headroom>
     <PureHeader siteTitle={siteTitle} backgroundColor={backgroundColor}>
+      <Button text="Live Demo" url="/live-demo" use_border={false} theme="primary" link={true} new_tab={false} type="line" />
       <Button text="Add a Founder" url="/add-founder" use_border={false} theme="primary" link={true} new_tab={false} type="line" />
       <Button text="Add an Investor" url="/add-investor" use_border={false} theme="primary" link={true} new_tab={false} type="line" />
     </PureHeader>
