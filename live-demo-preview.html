@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Demo Preview</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4fbf8; color: #233; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 10px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+    input, select { min-height: 42px; border-radius: 8px; border: 1px solid #b8cdc6; padding: 0 12px; font-size: 16px; }
+    input { flex: 1 1 280px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat { background: #fff; border: 1px solid #d6e6e0; border-radius: 10px; padding: 10px 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .card { background: #fff; border: 1px solid #d6e6e0; border-radius: 12px; padding: 12px; }
+    .muted { color: #4c5f5a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Live Demo: Dynamic Directory Preview</h1>
+    <p class="muted">Search and filter updates instantly. This is a presentation-ready interactive preview.</p>
+
+    <div class="controls">
+      <input id="q" placeholder="Search by name, city, sector, or stage" />
+      <select id="role">
+        <option value="All">All roles</option>
+        <option value="Founder">Founders</option>
+        <option value="Investor">Investors</option>
+      </select>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>Visible profiles:</strong> <span id="count">0</span></div>
+      <div class="stat"><strong>Founders:</strong> <span id="founders">0</span></div>
+      <div class="stat"><strong>Investors:</strong> <span id="investors">0</span></div>
+      <div class="stat"><strong>Cities represented:</strong> <span id="cities">0</span></div>
+    </div>
+
+    <div id="cards" class="grid"></div>
+  </div>
+
+  <script>
+    const seed = [
+      { name: 'Avery Collins', role: 'Founder', city: 'Miami', sector: 'HealthTech', stage: 'Seed' },
+      { name: 'Maya Rivera', role: 'Investor', city: 'Tampa', sector: 'FinTech', stage: 'Series A' },
+      { name: 'Jordan Lee', role: 'Founder', city: 'Orlando', sector: 'ClimateTech', stage: 'Pre-Seed' },
+      { name: 'Nina Patel', role: 'Investor', city: 'Jacksonville', sector: 'B2B SaaS', stage: 'Seed' },
+      { name: 'Camila Brooks', role: 'Founder', city: 'Fort Lauderdale', sector: 'EdTech', stage: 'Series A' },
+      { name: 'Elena Harris', role: 'Investor', city: 'Miami', sector: 'HealthTech', stage: 'Growth' }
+    ];
+
+    const q = document.getElementById('q');
+    const role = document.getElementById('role');
+    const cards = document.getElementById('cards');
+    const count = document.getElementById('count');
+    const founders = document.getElementById('founders');
+    const investors = document.getElementById('investors');
+    const cities = document.getElementById('cities');
+
+    function render() {
+      const query = q.value.trim().toLowerCase();
+      const selected = role.value;
+      const filtered = seed.filter(p => {
+        const roleOk = selected === 'All' || p.role === selected;
+        const text = `${p.name} ${p.city} ${p.sector} ${p.stage}`.toLowerCase();
+        return roleOk && (!query || text.includes(query));
+      });
+
+      count.textContent = filtered.length;
+      founders.textContent = filtered.filter(p => p.role === 'Founder').length;
+      investors.textContent = filtered.filter(p => p.role === 'Investor').length;
+      cities.textContent = new Set(filtered.map(p => p.city)).size;
+
+      cards.innerHTML = filtered.map(p => `
+        <article class="card">
+          <h3>${p.name}</h3>
+          <p><strong>${p.role}</strong> in ${p.city}</p>
+          <p>${p.sector}</p>
+          <p>Stage: ${p.stage}</p>
+        </article>
+      `).join('');
+    }
+
+    q.addEventListener('input', render);
+    role.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>

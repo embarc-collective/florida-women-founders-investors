@@ -53,6 +53,7 @@ export const PureHeader = ({ siteTitle, backgroundColor, children }) => (
 export const Header = ({ siteTitle, backgroundColor }) => (
   <Headroom>
     <PureHeader siteTitle={siteTitle} backgroundColor={backgroundColor}>
+      <Button text="Live Demo" url="/live-demo" use_border={false} theme="primary" link={true} new_tab={false} type="line" />
       <Button text="Add a Founder" url="/add-founder" use_border={false} theme="primary" link={true} new_tab={false} type="line" />
       <Button text="Add an Investor" url="/add-investor" use_border={false} theme="primary" link={true} new_tab={false} type="line" />
     </PureHeader>

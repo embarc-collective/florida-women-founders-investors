@@ -50,6 +50,9 @@ const IndexPage = () => {
         </p>
         <div css={infoRow}>
           <div css={infoTile}>
+            Need a quick walkthrough page? Open the <Link to="/live-demo">live demo</Link>.
+          </div>
+          <div css={infoTile}>
             If there&apos;s a founder we didn&apos;t surface, you can <Link to="/add-founder">add a founder</Link>.
           </div>
           <div css={infoTile}>
